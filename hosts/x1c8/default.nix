@@ -14,6 +14,8 @@
 
     ./system/audio.nix
     ./system/printing.nix
+    ./system/power.nix
+    ./system/immich.nix
     # ./system/gnome.nix # replaced by greetd + sway
   ];
 
@@ -160,14 +162,12 @@
   ];
 
   services = {
-    tlp = {
+    # Pozwala dotrzeć do Immich z dowolnej sieci (także publiczne Wi-Fi
+    # z izolacją klientów) bez przekierowania portów na routerze.
+    tailscale = {
       enable = true;
-      settings = {
-        BAT0_START_CHARGETHRESH = 60;
-        BAT0_STOP_CHARGETHRESH = 80;
-      };
+      openFirewall = true; # UDP 41641 - szybsze połączenia bezpośrednie
     };
-    thermald.enable = true;
     fwupd.enable = true;
     fstrim.enable = true;
   };
