@@ -13,23 +13,24 @@
     jujutsu
     docker
     opencode
+    
     # cpp
-    # clang
-    # clang-tools
-    # cmake
-    # gcc
-    # gnumake pkg-config
-    # gdb
-    # lldb # debuggers
-    # nasm
-    # bear
-    # llvmPackages.clang-tools
-    # libs
-    # libcxx
-    # gmp
-    # boost
-    # libclang
-    # valgrind
+    clang
+    clang-tools
+    cmake
+    gcc
+    gnumake pkg-config
+    gdb
+    lldb # debuggers
+    nasm
+    bear
+    llvmPackages.clang-tools
+    libs
+    libcxx
+    gmp
+    boost
+    libclang
+    valgrind
 
     # rust
     cargo
