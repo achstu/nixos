@@ -17,6 +17,7 @@
     # ./system/power.nix # wyłączone: TLP + tryb baterii (powersave); performance poniżej
     ./system/immich.nix
     # ./system/gnome.nix # replaced by greetd + sway
+    ./system/ollama.nix
   ];
 
   boot = {
