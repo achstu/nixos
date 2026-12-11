@@ -14,7 +14,7 @@
 
     ./system/audio.nix
     ./system/printing.nix
-    ./system/power.nix
+    # ./system/power.nix # wyłączone: TLP + tryb baterii (powersave); performance poniżej
     ./system/immich.nix
     # ./system/gnome.nix # replaced by greetd + sway
   ];
@@ -34,6 +34,20 @@
     kernelParams = [ "mem_sleep_default=deep" ];
 
     supportedFilesystems = [ "ext4" ];
+  };
+
+  # Tryb performance: brak limitu taktowania CPU, również na baterii.
+  powerManagement = {
+    enable = true;
+    cpuFreqGovernor = "performance";
+  };
+
+  # Thermal management - wentylator pod obciążeniem.
+  services.thermald.enable = true;
+
+  services.upower = {
+    enable = true;
+    criticalPowerAction = "PowerOff";
   };
 
   zramSwap = {
