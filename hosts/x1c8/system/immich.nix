@@ -14,7 +14,8 @@
   };
 
   # Port 2283 otwarty tylko na interfejsie Wi-Fi (sprawdź nazwę: ip link)
-  networking.firewall.interfaces."wlp0s20f3".allowedTCPPorts = [ 2283 ];
+  networking.firewall.interfaces."wlp0s20f3".allowedTCPPorts = [ 53 2283 ];
+  networking.firewall.interfaces."wlp0s20f3".allowedUDPPorts = [ 53 67];
   # Dostęp przez Tailscale (działa też przez publiczne Wi-Fi z izolacją klientów)
   networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 2283 ];
 
