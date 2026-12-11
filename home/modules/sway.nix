@@ -7,6 +7,9 @@
   home.packages = [
     pkgs.brightnessctl
     pkgs.pulseaudio # pactl
+    pkgs.grim
+    pkgs.slurp
+    pkgs.swappy
   ];
 
   programs.i3status = {
@@ -112,6 +115,11 @@
         # brightness
         "XF86MonBrightnessDown" = "exec ${pkgs.brightnessctl}/bin/brightnessctl set 5%-";
         "XF86MonBrightnessUp" = "exec ${pkgs.brightnessctl}/bin/brightnessctl set 5%+";
+
+        # screenshots
+        # TODO remove swappy xd
+        "Print" = "exec mkdir -p ~/screenshots && ${pkgs.grim}/bin/grim ~/screenshots/$(date +%Y%m%d_%H%M%S).png";
+        "Mod4+Print" = "exec ${pkgs.grim}/bin/grim -g \"$(${pkgs.slurp}/bin/slurp)\" - | ${pkgs.swappy}/bin/swappy -f -";
 
         # volume
         "XF86AudioLowerVolume" = "exec ${pkgs.pulseaudio}/bin/pactl set-sink-volume @DEFAULT_SINK@ -5%";
