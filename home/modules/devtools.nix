@@ -16,16 +16,14 @@
     
     # cpp
     clang
-    clang-tools
     cmake
-    gcc
+    # gcc
     gnumake pkg-config
     gdb
     lldb # debuggers
     nasm
     bear
-    llvmPackages.clang-tools
-    libs
+    # libs
     libcxx
     gmp
     boost
