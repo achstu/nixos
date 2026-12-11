@@ -9,6 +9,12 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+
+    # libpipewire-module-x11-bell segfaults on X11 I/O errors, which kills
+    # PipeWire and leaves Firefox without a working mic until it is restarted.
+    extraConfig.pipewire."10-disable-x11-bell" = {
+      context.properties."module.x11.bell" = false;
+    };
   };
 
   environment.systemPackages = with pkgs; [
