@@ -77,6 +77,23 @@
             }
           ];
         };
+
+        # Dell Inspiron 14 5xxx - headless Immich server at home.
+        # Remote access only via Tailscale; no home router configuration.
+        inspiron14 = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          modules = [
+            ./hosts/inspiron14
+            disko.nixosModules.disko
+            {
+              nixpkgs.overlays = [
+                (final: prev: {
+                  immich = nixpkgs-immich.legacyPackages.${prev.stdenv.hostPlatform.system}.immich;
+                })
+              ];
+            }
+          ];
+        };
       };
     };
 }
