@@ -130,12 +130,17 @@
         "Mod4+e" = "exec ${pkgs.firefox}/bin/firefox";
         "Mod4+Return" = "exec ${pkgs.kitty}/bin/kitty";
 
-        # workspaces 1-5
+        # workspaces 1-10
         "Mod4+1" = "workspace number 1";
         "Mod4+2" = "workspace number 2";
         "Mod4+3" = "workspace number 3";
         "Mod4+4" = "workspace number 4";
         "Mod4+5" = "workspace number 5";
+        "Mod4+6" = "workspace number 6";
+        "Mod4+7" = "workspace number 7";
+        "Mod4+8" = "workspace number 8";
+        "Mod4+9" = "workspace number 9";
+        "Mod4+0" = "workspace number 10";
 
         # move focused window to a workspace
         "Mod4+Shift+1" = "move container to workspace number 1";
@@ -143,6 +148,11 @@
         "Mod4+Shift+3" = "move container to workspace number 3";
         "Mod4+Shift+4" = "move container to workspace number 4";
         "Mod4+Shift+5" = "move container to workspace number 5";
+        "Mod4+Shift+6" = "move container to workspace number 6";
+        "Mod4+Shift+7" = "move container to workspace number 7";
+        "Mod4+Shift+8" = "move container to workspace number 8";
+        "Mod4+Shift+9" = "move container to workspace number 9";
+        "Mod4+Shift+0" = "move container to workspace number 10";
       };
     };
   };
