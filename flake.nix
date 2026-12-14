@@ -3,14 +3,10 @@
 
   inputs = {
     # nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-
-    # TODO: update to 26.11 someday...
-    # Used only to pull a newer Immich (3.x); the rest of the system stays on 26.05.
-    nixpkgs-immich.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -30,7 +26,6 @@
   outputs =
     {
       nixpkgs,
-      nixpkgs-immich,
       home-manager,
       agenix,
       disko,
@@ -61,13 +56,6 @@
           modules = [
             ./hosts/x1c8
             disko.nixosModules.disko
-            {
-              nixpkgs.overlays = [
-                (final: prev: {
-                  immich = nixpkgs-immich.legacyPackages.${prev.stdenv.hostPlatform.system}.immich;
-                })
-              ];
-            }
             home-manager.nixosModules.home-manager
             agenix.nixosModules.default
             {
@@ -85,13 +73,6 @@
           modules = [
             ./hosts/inspiron14
             disko.nixosModules.disko
-            {
-              nixpkgs.overlays = [
-                (final: prev: {
-                  immich = nixpkgs-immich.legacyPackages.${prev.stdenv.hostPlatform.system}.immich;
-                })
-              ];
-            }
           ];
         };
       };
