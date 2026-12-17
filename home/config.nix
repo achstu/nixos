@@ -8,6 +8,9 @@
   # kitty
   home.file.".config/kitty/kitty.conf".source = ./dotfiles/kitty/kitty.conf;
 
+  # foot
+  home.file.".config/foot/foot.ini".source = ./dotfiles/foot/foot.ini;
+
   # typstfmt
   home.file.".config/typstfmt/typstfmt.toml".source = ./dotfiles/typstfmt/typstfmt.toml;
 

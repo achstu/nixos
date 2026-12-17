@@ -115,6 +115,8 @@
     '';
   };
 
+  services.fprintd.enable = true; # fingerprint auth
+  
   security.polkit.enable = true;
 
   services.logind.settings.Login.HandleLidSwitch = "suspend";
@@ -183,7 +185,7 @@
       enable = true;
       openFirewall = true; # UDP 41641 - szybsze połączenia bezpośrednie
     };
-    fwupd.enable = true;
+    fwupd.enable = true; # firmware updates
     fstrim.enable = true;
   };
 

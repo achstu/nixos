@@ -3,6 +3,9 @@
   ...
 }:
 
+let
+  panel = import ../scripts/panel.nix { inherit pkgs; };
+in
 {
   home.packages = [
     pkgs.brightnessctl
@@ -64,6 +67,8 @@
     extraConfig = ''
       default_border none
       default_floating_border none
+
+      for_window [app_id="panel"] floating enable, move position center
     '';
 
     config = rec { # rec??
@@ -129,6 +134,7 @@
         # launch apps
         "Mod4+e" = "exec ${pkgs.firefox}/bin/firefox";
         "Mod4+Return" = "exec ${pkgs.kitty}/bin/kitty";
+        "Mod4+p" = "exec ${pkgs.foot}/bin/foot --app-id=panel --title=panel ${panel}/bin/panel";
 
         # workspaces 1-10
         "Mod4+1" = "workspace number 1";

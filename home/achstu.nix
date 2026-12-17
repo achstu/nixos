@@ -17,12 +17,11 @@
     ./modules/sway.nix
     ./modules/xdg.nix
     ./modules/apps.nix
+    # ./modules/firefox.nix
     ./modules/devtools.nix
 
     ./config.nix
   ];
-
-  programs.firefox.enable = true;
 
   home.packages = with pkgs; [
     (import ./scripts/mvd.nix { inherit pkgs; })
