@@ -12,7 +12,7 @@
     ./hardware-configuration.nix
     ./disko.nix
 
-    ./system/immich.nix
+    # ./system/immich.nix
   ];
 
   boot = {
