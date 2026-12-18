@@ -55,8 +55,8 @@
     ];
   };
 
-  # Root password is set interactively by `nixos-install` and is only used
-  # on the local console. Root SSH login is disabled below.
+  # Root has no password and no SSH login (install.sh passes
+  # --no-root-passwd); use achstu with the SSH key below.
   services.openssh = {
     enable = true;
     openFirewall = false;
@@ -71,6 +71,7 @@
   services.tailscale = {
     enable = true;
     openFirewall = true; # UDP 41641 - faster direct connections
+    authKeyFile = "/var/lib/tailscale/authkey";
   };
 
   # The account has no password (SSH key only), so allow wheel users to
