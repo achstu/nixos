@@ -19,6 +19,7 @@
       shellAliases = {
         grep = "grep --color=auto";
         llm = "aichat -e";
+        man = "tldr";
       };
       initExtra = ''
         PS1="\[\e[1m\]\[\e[32m\][\$?] \s \W ->\[\e[0m\] "
@@ -40,6 +41,11 @@
     zoxide = {
       enable = true;
       enableBashIntegration = true;
+    };
+
+    tealdeer = {
+      enable = true;
+      settings.updates.auto_update = true;
     };
   };
 }
