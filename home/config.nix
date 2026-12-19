@@ -1,6 +1,21 @@
 { pkgs, ... }:
 
 {
+  # ssh - use the dedicated GitHub key without ssh-add
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings = {
+      "*" = {
+        AddKeysToAgent = "yes";
+      };
+      "github.com" = {
+        IdentityFile = "~/.ssh/id_ed25519_github";
+        IdentitiesOnly = true;
+      };
+    };
+  };
+
   # helix
   home.file.".config/helix/config.toml".source = ./dotfiles/helix/config.toml;
   home.file.".config/helix/languages.toml".source = ./dotfiles/helix/languages.toml;
