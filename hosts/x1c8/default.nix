@@ -37,6 +37,7 @@
     supportedFilesystems = [ "ext4" ];
   };
 
+  services.envfs.enable = true;
   # Tryb performance: brak limitu taktowania CPU, również na baterii.
   powerManagement = {
     enable = true;
